@@ -1,0 +1,78 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+
+.header { padding: 28px 28px 20px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.sectionLabel { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.25em; color: var(--thread); text-transform: uppercase; margin-bottom: 6px; }
+.sectionTitle { font-family: var(--font-display); font-size: 36px; letter-spacing: 0.08em; line-height: 1; }
+.count { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 28px 32px; flex: 1; }
+
+.card { border: 1px solid rgba(240,230,200,0.1); background: var(--card); cursor: pointer; position: relative; overflow: hidden; transition: border-color 0.25s, background 0.25s, box-shadow 0.25s; display: flex; flex-direction: column; box-shadow: 0 4px 24px rgba(0,0,0,0.35); }
+.card:hover { border-color: rgba(240,230,200,0.3); background: var(--card-hover); box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+.featured { border-color: rgba(204,34,34,0.5); }
+.featured:hover { border-color: rgba(204,34,34,0.9); }
+
+.tape { height: 3px; width: 100%; flex-shrink: 0; }
+.tapeRed { background: rgba(204,34,34,0.7); }
+.tapeAmber { background: rgba(232,160,32,0.5); }
+
+.body { padding: 22px 22px 20px; flex: 1; display: flex; flex-direction: column; position: relative; }
+.stamp { position: absolute; top: 22px; right: 22px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; padding: 3px 7px; border: 1px solid; }
+.stampOpen { color: var(--thread); border-color: rgba(204,34,34,0.5); }
+.stampNew { color: var(--accent); border-color: rgba(232,160,32,0.5); }
+
+.ref { font-family: var(--font-mono); font-size: 10px; color: var(--dim); letter-spacing: 0.12em; margin-bottom: 12px; }
+.cardTitle { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.06em; line-height: 1.05; margin-bottom: 6px; }
+.cardSub { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+.subRed { color: var(--thread); }
+.subAmber { color: var(--accent); }
+.desc { font-family: var(--font-body); font-size: 15px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+
+.meta { display: flex; gap: 18px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(240,230,200,0.07); flex-wrap: wrap; }
+.metaLbl { display: block; font-family: var(--font-mono); font-size: 9px; color: var(--faint); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 3px; }
+.metaVal { font-family: var(--font-mono); font-size: 12px; color: var(--text); }
+
+.pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 18px; }
+.pill { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border: 1px solid rgba(240,230,200,0.12); color: var(--dim); }
+
+/* Difficulty badge */
+.difficultyBadge { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; padding: 3px 8px; border: 1px solid; display: inline-block; margin-bottom: 14px; }
+.diffHard { color: var(--thread); border-color: rgba(204,34,34,0.5); }
+.diffMedium { color: var(--accent); border-color: rgba(232,160,32,0.5); }
+.diffEasy { color: var(--success); border-color: rgba(29,158,117,0.4); }
+
+/* Prize pool badge */
+.prizePoolBadge { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(232,160,32,0.3); background: rgba(232,160,32,0.04); margin-bottom: 14px; }
+.prizeLabel { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.prizeAmount { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.06em; color: var(--accent); }
+.prizePulseDot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+
+/* Achievement badges */
+.achievementRow { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.achieveBadge { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px; border: 1px solid rgba(240,230,200,0.12); color: var(--dim); opacity: 0.5; }
+.achieveBadgeUnlocked { color: var(--accent); border-color: rgba(232,160,32,0.4); opacity: 1; }
+
+.progressBar { margin-bottom: 20px; margin-top: auto; }
+.progressLabels { display: flex; justify-content: space-between; margin-bottom: 5px; font-family: var(--font-mono); font-size: 9px; color: var(--faint); letter-spacing: 0.1em; text-transform: uppercase; }
+.track { height: 2px; background: rgba(240,230,200,0.06); }
+.fill { height: 2px; background: rgba(204,34,34,0.6); transition: width 0.8s ease; }
+.fillAmber { background: rgba(232,160,32,0.5); }
+
+.cta { display: flex; align-items: center; justify-content: space-between; }
+.cta span { font-family: var(--font-display); font-size: 16px; letter-spacing: 0.2em; color: var(--text); transition: letter-spacing 0.2s; }
+.card:hover .cta span { letter-spacing: 0.28em; }
+.arrow { width: 32px; height: 1px; background: rgba(240,230,200,0.35); position: relative; transition: width 0.25s; }
+.arrow::after { content: ''; position: absolute; right: 0; top: -3px; border-top: 3px solid transparent; border-bottom: 3px solid transparent; border-left: 5px solid rgba(240,230,200,0.35); }
+.arrowRed { background: rgba(204,34,34,0.7); }
+.arrowRed::after { border-left-color: rgba(204,34,34,0.7); }
+.card:hover .arrow { width: 48px; }
+
+.bottom { padding: 18px 28px; border-top: 1px solid rgba(240,230,200,0.06); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--dim); letter-spacing: 0.1em; }
+.judgeStatus { display: flex; align-items: center; gap: 6px; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--thread); animation: blink 2s infinite; display: inline-block; }
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; padding: 0 16px 24px; }
+  .header { padding: 20px 16px 16px; }
+  .bottom { padding: 14px 16px; flex-direction: column; gap: 8px; }
+}

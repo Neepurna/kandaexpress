@@ -1,0 +1,9 @@
+{
+  "__placeholder": true,
+  "version": "0.1.0",
+  "name": "prize_pool",
+  "instructions": [],
+  "accounts": [],
+  "errors": [],
+  "_comment": "Replace this file with the output of 'anchor build' from the anchor/ directory: cp anchor/target/idl/prize_pool.json src/lib/anchor-idl.json"
+}

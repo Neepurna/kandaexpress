@@ -1,0 +1,19 @@
+[package]
+name = "prize_pool"
+version = "0.1.0"
+description = "Kanda Express — per-case prize pool with AI-triggered release"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "prize_pool"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.30.1"

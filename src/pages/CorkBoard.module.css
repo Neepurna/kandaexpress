@@ -1,0 +1,223 @@
+/* Cork board container */
+.boardContainer {
+  width: 100%;
+  height: calc(100vh - 220px);
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Override xyflow background to cork color */
+.boardContainer :global(.react-flow__background) {
+  background: var(--cork);
+}
+
+.boardContainer :global(.react-flow__pane) {
+  cursor: default;
+}
+
+/* Evidence card node */
+.corkNode {
+  background: #f0e2c0;
+  border: 1px solid rgba(90, 60, 20, 0.3);
+  border-radius: 2px;
+  padding: 10px 10px 8px;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0,0,0,0.25);
+  cursor: pointer;
+  position: relative;
+  transition: box-shadow 0.15s, transform 0.15s;
+  user-select: none;
+}
+.corkNode:hover {
+  box-shadow: 3px 5px 14px rgba(0, 0, 0, 0.55);
+  transform: translateY(-1px);
+}
+
+.corkNodeEvidence {
+  width: 130px;
+  min-height: 90px;
+}
+
+.corkNodeSuspect {
+  width: 160px;
+  min-height: 110px;
+}
+
+/* Push pin */
+.pinDot {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pin-red);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.5), inset 0 -1px 2px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+.pinDot::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Evidence node content */
+.evType {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a5c30;
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.evTitle {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: #2a1a08;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.evStatusPill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border: 1px solid;
+}
+.statusKey { color: var(--thread); border-color: rgba(204,34,34,0.5); background: rgba(204,34,34,0.06); }
+.statusReviewed { color: #1D9E75; border-color: rgba(29,158,117,0.5); background: rgba(29,158,117,0.06); }
+.statusUnreviewed { color: #7a5c30; border-color: rgba(122,92,48,0.4); background: rgba(122,92,48,0.04); }
+
+/* Suspect node content */
+.sNum {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: #9a7040;
+  margin-bottom: 6px;
+}
+
+.sName {
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #2a1a08;
+  margin-bottom: 3px;
+}
+
+.sRole {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-style: italic;
+  color: #7a5c30;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.sTierDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.tierPrimary { background: var(--thread); }
+.tierSecondary { background: var(--accent); }
+.tierUnknown { background: #9a7040; }
+
+.sThreat {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7a5c30;
+}
+
+/* Handle (connection point) */
+.corkNode :global(.react-flow__handle) {
+  width: 8px;
+  height: 8px;
+  background: #cc2222;
+  border: 1.5px solid #f0e2c0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.corkNode:hover :global(.react-flow__handle) {
+  opacity: 1;
+}
+
+/* Edge delete button */
+.edgeDeleteBtn {
+  position: absolute;
+  background: var(--thread);
+  border: none;
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  transition: background 0.15s;
+}
+.edgeDeleteBtn:hover { background: #a01818; }
+
+/* MiniMap */
+.boardContainer :global(.react-flow__minimap) {
+  background: #4a3018;
+  border: 1px solid rgba(240,230,200,0.15);
+}
+.boardContainer :global(.react-flow__minimap-mask) {
+  fill: rgba(26,18,8,0.6);
+}
+
+/* Controls */
+.boardContainer :global(.react-flow__controls) {
+  background: #2d2218;
+  border: 1px solid rgba(240,230,200,0.12);
+}
+.boardContainer :global(.react-flow__controls-button) {
+  background: #2d2218;
+  border: none;
+  border-bottom: 1px solid rgba(240,230,200,0.08);
+  color: var(--text);
+  fill: var(--text);
+}
+.boardContainer :global(.react-flow__controls-button):hover {
+  background: #352819;
+}
+
+/* Mobile list fallback */
+.mobileList { display: flex; flex-direction: column; gap: 10px; }
+.mobileCard {
+  background: var(--card);
+  border: 1px solid rgba(240,230,200,0.08);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.mobileCard:hover { border-color: rgba(240,230,200,0.22); }
+.mobileType { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+.mobileTitle { font-family: var(--font-mono); font-size: 12px; color: var(--text); margin-bottom: 4px; }
+.mobileDesc { font-family: var(--font-body); font-size: 13px; color: var(--muted); line-height: 1.5; }
